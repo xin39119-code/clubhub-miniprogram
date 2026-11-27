@@ -1,0 +1,119 @@
+.login-page {
+  min-height: 100vh;
+  padding: 40rpx 44rpx 60rpx;
+  background: linear-gradient(180deg, #EEF3FF 0%, #F4F6FB 42%);
+  box-sizing: border-box;
+}
+
+.brand {
+  text-align: center;
+  padding: 30rpx 0 46rpx;
+}
+
+.brand-logo {
+  width: 128rpx;
+  height: 128rpx;
+  margin: 0 auto;
+  border-radius: 38rpx;
+  background: linear-gradient(140deg, #6C9BFF, #3D6DFF);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64rpx;
+  box-shadow: 0 16rpx 34rpx rgba(61, 109, 255, 0.3);
+}
+
+.brand-name {
+  margin-top: 22rpx;
+  font-size: 42rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: #1B2233;
+}
+
+.brand-slogan {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #98A1B3;
+}
+
+.tabs {
+  display: flex;
+  padding: 6rpx;
+  background: #FFFFFF;
+  border-radius: 999rpx;
+  box-shadow: 0 8rpx 22rpx rgba(23, 43, 99, 0.06);
+}
+
+.tab {
+  flex: 1;
+  height: 68rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  font-size: 27rpx;
+  color: #8C96A8;
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #5C8EFF, #3D6DFF);
+  color: #FFFFFF;
+  font-weight: 500;
+  box-shadow: 0 6rpx 16rpx rgba(61, 109, 255, 0.26);
+}
+
+.form {
+  margin-top: 30rpx;
+}
+
+.submit {
+  margin-top: 36rpx;
+  height: 92rpx;
+  font-size: 30rpx;
+}
+
+.tip {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #A9B1C2;
+}
+
+.demo-box {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 26rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  border: 2rpx dashed #CBD8F5;
+}
+
+.demo-title {
+  font-size: 22rpx;
+  color: #98A1B3;
+}
+
+.demo-pwd {
+  margin-top: 4rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  color: #3D6DFF;
+}
+
+.skip {
+  margin-top: 60rpx;
+  text-align: center;
+  font-size: 25rpx;
+  color: #8C96A8;
+}
+
+.js-warn {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #F4523E;
+}

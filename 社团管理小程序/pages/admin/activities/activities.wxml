@@ -1,0 +1,46 @@
+<view class="admin-page">
+  <view class="toolbar">
+    <view class="toolbar-title">共 {{list.length}} 场活动</view>
+    <view class="btn btn-sm btn-primary" bindtap="add">＋ 发布活动</view>
+  </view>
+
+  <view style="padding: 8rpx 28rpx;">
+    <view class="item-card" wx:for="{{list}}" wx:key="id">
+      <view class="item-row">
+        <view class="act-date" style="background:{{item.softBg}};">
+          <view class="act-day" style="color:{{item.clubColor}};">{{item.dayText}}</view>
+          <view class="act-month">{{item.monthText}}</view>
+        </view>
+        <view class="grow" style="padding-left: 18rpx;">
+          <view class="f28 bold ellipsis">{{item.title}}</view>
+          <view class="ap-meta">{{item.clubEmoji}} {{item.clubName}}</view>
+        </view>
+        <view class="tag {{item.status === 'draft' ? 'tag-orange' : (item.status === 'signup' ? 'tag-primary' : (item.status === 'ongoing' ? 'tag-green' : 'tag'))}}">{{item.statusText}}</view>
+      </view>
+
+      <view class="meta-line">
+        <text>🕒 {{item.startTime}}</text>
+      </view>
+      <view class="meta-line">
+        <text>📍 {{item.location}}</text>
+        <text class="meta-right">报名 {{item.signupCount}}/{{item.quota}}</text>
+      </view>
+
+      <view class="item-actions">
+        <view class="btn btn-sm btn-plain" bindtap="signups" data-id="{{item.id}}">报名名单</view>
+        <view class="btn btn-sm btn-ghost" bindtap="edit" data-id="{{item.id}}">编辑</view>
+        <view
+          class="btn btn-sm {{item.draft ? 'btn-primary' : 'btn-plain'}}"
+          bindtap="toggleDraft"
+          data-id="{{item.id}}"
+        >{{item.draft ? '发布' : '转草稿'}}</view>
+        <view class="btn btn-sm btn-danger" bindtap="remove" data-id="{{item.id}}" data-title="{{item.title}}">删除</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0}}">
+      <text class="empty-icon">📅</text>
+      <view class="empty-text">还没有活动，点击右上角发布</view>
+    </view>
+  </view>
+</view>

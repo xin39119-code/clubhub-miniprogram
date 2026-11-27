@@ -1,0 +1,28 @@
+<view class="admin-page">
+  <view class="toolbar">
+    <view class="toolbar-title">共 {{list.length}} 条公告</view>
+    <view class="btn btn-sm btn-primary" bindtap="add">＋ 发布公告</view>
+  </view>
+
+  <view style="padding: 8rpx 28rpx;">
+    <view class="item-card" wx:for="{{list}}" wx:key="id">
+      <view class="row">
+        <text class="tag {{item.pinned ? 'tag-red' : 'tag-primary'}}" wx:if="{{item.pinned}}">置顶</text>
+        <text class="tag tag-primary" wx:else>{{item.clubName}}</text>
+        <text class="f30 bold ellipsis" style="margin-left: 12rpx; flex: 1;">{{item.title}}</text>
+      </view>
+      <view class="ap-meta">{{item.author}} · {{item.dateText}}</view>
+      <view class="ap-reason ellipsis-2">{{item.summary}}</view>
+      <view class="item-actions">
+        <view class="btn btn-sm btn-plain" bindtap="view" data-id="{{item.id}}">查看</view>
+        <view class="btn btn-sm btn-ghost" bindtap="edit" data-id="{{item.id}}">编辑</view>
+        <view class="btn btn-sm btn-danger" bindtap="remove" data-id="{{item.id}}" data-title="{{item.title}}">删除</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0}}">
+      <text class="empty-icon">📢</text>
+      <view class="empty-text">还没有公告</view>
+    </view>
+  </view>
+</view>

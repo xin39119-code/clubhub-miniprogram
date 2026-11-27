@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="wrap">
+    <view class="summary" wx:if="{{clubs.length > 0}}">已加入 {{clubs.length}} 个社团</view>
+
+    <view
+      class="club-card fade-up"
+      wx:for="{{clubs}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="emoji-box" style="background:{{item.softBg}};">{{item.emoji}}</view>
+      <view class="grow club-main">
+        <view class="row">
+          <text class="club-name ellipsis">{{item.name}}</text>
+          <text class="tag {{item.role === 'president' ? 'tag-orange' : (item.role === 'officer' ? 'tag-purple' : 'tag-primary')}} role-tag">{{item.roleText}}</text>
+        </view>
+        <view class="club-sub">{{item.category}} · {{item.memberCount}} 位成员</view>
+        <view class="club-joined">加入时间 {{item.joinedAt}}</view>
+      </view>
+      <text class="cell-arrow">›</text>
+    </view>
+
+    <view class="empty" wx:if="{{clubs.length === 0}}">
+      <text class="empty-icon">🏫</text>
+      <view class="empty-text">你还没有加入任何社团</view>
+      <view class="btn btn-primary empty-btn" bindtap="goSquare">去社团广场逛逛</view>
+    </view>
+  </view>
+</view>

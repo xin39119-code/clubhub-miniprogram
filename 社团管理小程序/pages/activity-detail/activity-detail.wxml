@@ -1,0 +1,105 @@
+<view class="page" wx:if="{{activity}}">
+
+  <view class="banner" style="background:{{heroBg}};">
+    <view class="banner-deco"></view>
+    <view class="banner-inner">
+      <view class="banner-top">
+        <text class="tag banner-tag {{activity.status === 'signup' ? 'banner-tag-on' : ''}}">{{activity.statusText}}</text>
+        <text class="banner-club" bindtap="goClub">{{activity.clubEmoji}} {{activity.clubName}} ›</text>
+      </view>
+      <view class="banner-title">{{activity.title}}</view>
+      <view class="banner-when">
+        <text class="banner-date">{{activity.dateText}} {{activity.weekdayText}}</text>
+        <text class="banner-time">{{activity.timeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="wrap">
+    <!-- 时间地点 -->
+    <view class="card info-card">
+      <view class="info-row">
+        <view class="info-icon">🕒</view>
+        <view class="grow">
+          <view class="info-label">活动时间</view>
+          <view class="info-value">{{activity.rangeText}}</view>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="info-row">
+        <view class="info-icon">📍</view>
+        <view class="grow">
+          <view class="info-label">活动地点</view>
+          <view class="info-value">{{activity.location}}</view>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="info-row">
+        <view class="info-icon">🎟️</view>
+        <view class="grow">
+          <view class="info-label">报名名额</view>
+          <view class="info-value">{{activity.signupCount}} / {{activity.quota}} 人</view>
+        </view>
+        <view class="tag {{activity.status === 'signup' ? 'tag-primary' : 'tag'}}" wx:if="{{activity.status === 'signup'}}">{{activity.countdown}}</view>
+      </view>
+      <view class="bar quota-bar">
+        <view class="bar-in" style="{{activity.barStyle}}"></view>
+      </view>
+    </view>
+
+    <!-- 我的报名 -->
+    <view class="card signed-card" wx:if="{{activity.signed}}">
+      <view class="signed-head">
+        <text class="signed-ico">✅</text>
+        <view class="grow">
+          <view class="signed-title">你已成功报名</view>
+          <view class="signed-sub">凭报名记录入场，请按时参加</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 活动介绍 -->
+    <view class="card">
+      <view class="card-title">活动介绍</view>
+      <view class="desc">{{activity.description || '主办方暂未填写活动介绍。'}}</view>
+    </view>
+
+    <!-- 已报名 -->
+    <view class="card">
+      <view class="row between">
+        <view class="card-title no-mb">已报名同学</view>
+        <view class="t-sub f22" bindtap="manageSignups" wx:if="{{isAdmin}}">管理名单 ›</view>
+      </view>
+      <view class="avatar-row" wx:if="{{avatars.length > 0}}">
+        <view
+          class="avatar avatar-sm avatar-item"
+          wx:for="{{avatars}}"
+          wx:key="id"
+          style="background:{{item.avatarColor}};"
+        >{{item.initial}}</view>
+        <view class="avatar avatar-sm avatar-more" wx:if="{{activity.signupCount > 8}}">+{{activity.signupCount - 8}}</view>
+        <view class="avatar-text">{{activity.signupCount}} 人已报名</view>
+      </view>
+      <view class="no-signup" wx:else>还没有人报名，来当第一个吧</view>
+    </view>
+
+    <!-- 主办社团 -->
+    <view class="card club-card" bindtap="goClub" wx:if="{{club}}">
+      <view class="emoji-box emoji-box-sm" style="background:{{club.softBg}};">{{club.emoji}}</view>
+      <view class="grow club-main">
+        <view class="club-name">{{activity.clubName}}</view>
+        <view class="club-sub">{{club.slogan || '点击查看社团主页'}}</view>
+      </view>
+      <text class="cell-arrow">›</text>
+    </view>
+
+    <view class="footer-holder"></view>
+  </view>
+
+  <view class="footer">
+    <view
+      class="btn grow {{footerClass}} {{footerDisabled && !activity.signed ? 'disabled' : ''}}"
+      bindtap="primary"
+    >{{footerText}}</view>
+  </view>
+</view>

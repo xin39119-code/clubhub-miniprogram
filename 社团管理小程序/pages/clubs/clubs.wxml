@@ -1,0 +1,78 @@
+<view class="page">
+
+  <view class="head">
+    <view class="search-bar">
+      <text class="s-ico">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索社团名称、标签"
+        placeholder-class="placeholder"
+        value="{{keyword}}"
+        bindinput="onKeyword"
+        confirm-type="search"
+      />
+      <text class="s-clear" wx:if="{{keyword}}" catchtap="clearKeyword">✕</text>
+    </view>
+
+    <scroll-view class="chips-wrap" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="chips-inner">
+        <view
+          class="chip {{category === item ? 'chip-active' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="*this"
+          bindtap="onCategory"
+          data-cat="{{item}}"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="wrap">
+    <view class="list-count">共 {{clubs.length}} 个社团</view>
+
+    <view
+      class="club-card fade-up"
+      wx:for="{{clubs}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="row-top">
+        <view class="emoji-box" style="background:{{item.softBg}};">{{item.emoji}}</view>
+        <view class="grow club-head">
+          <view class="row">
+            <text class="club-name ellipsis">{{item.name}}</text>
+            <text class="tag tag-primary club-cat">{{item.category}}</text>
+          </view>
+          <view class="club-sub">{{item.memberCount}} 位成员 · {{item.activityCount}} 个活动</view>
+        </view>
+      </view>
+
+      <view class="club-intro ellipsis-2">{{item.intro}}</view>
+
+      <view class="club-tags">
+        <text class="tag" wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+      </view>
+
+      <view class="club-foot">
+        <view class="grow">
+          <view class="bar">
+            <view class="bar-in" style="{{item.barStyle}}"></view>
+          </view>
+          <view class="club-cap">{{item.memberCount}}/{{item.maxMembers}} 人</view>
+        </view>
+        <view
+          class="btn btn-sm {{item.joined ? 'btn-plain' : (item.pending ? 'btn-plain' : 'btn-primary')}}"
+          catchtap="apply"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+        >{{item.joined ? '已加入' : (item.pending ? '审核中' : '申请加入')}}</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{clubs.length === 0}}">
+      <text class="empty-icon">🔍</text>
+      <view class="empty-text">没有找到匹配的社团，换个关键词试试</view>
+    </view>
+  </view>
+</view>

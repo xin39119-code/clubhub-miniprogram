@@ -1,0 +1,46 @@
+<view class="admin-page">
+  <view class="head">
+    <view class="filter-bar">
+      <view
+        class="filter-item {{status === item.key ? 'active' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="key"
+        bindtap="onFilter"
+        data-key="{{item.key}}"
+      >
+        {{item.label}}
+        <text class="f-count" wx:if="{{counts[item.key] > 0}}">{{counts[item.key]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view style="padding: 12rpx 28rpx;">
+    <view class="item-card" wx:for="{{list}}" wx:key="id">
+      <view class="ap-head">
+        <view class="emoji-box emoji-box-sm" style="background:#F4F6FB;">{{item.clubEmoji}}</view>
+        <view class="grow" style="padding-left: 20rpx;">
+          <view class="row">
+            <text class="f29 bold">{{item.name}}</text>
+            <text class="tag tag-primary" style="margin-left: 12rpx;">{{item.clubName}}</text>
+          </view>
+          <view class="ap-meta">学号 {{item.studentId}} · {{item.timeText}} 提交</view>
+        </view>
+        <view
+          class="tag {{item.status === 'pending' ? 'tag-orange' : (item.status === 'approved' ? 'tag-green' : 'tag-red')}}"
+        >{{item.statusText}}</view>
+      </view>
+
+      <view class="ap-reason">“{{item.reason}}”</view>
+
+      <view class="item-actions" wx:if="{{item.status === 'pending'}}">
+        <view class="btn btn-sm btn-danger" bindtap="reject" data-id="{{item.id}}" data-name="{{item.name}}">拒绝</view>
+        <view class="btn btn-sm btn-primary" bindtap="approve" data-id="{{item.id}}">通过</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0}}">
+      <text class="empty-icon">📝</text>
+      <view class="empty-text">这里还没有申请记录</view>
+    </view>
+  </view>
+</view>

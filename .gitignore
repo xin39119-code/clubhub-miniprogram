@@ -1,0 +1,21 @@
+# 依赖与构建产物
+node_modules/
+miniprogram_npm/
+package-lock.json
+
+# 开发者工具本地缓存
+.idea/
+.vscode/
+*.log
+
+# 临时脚本 / 预览图（开发过程中产生）
+_*.py
+_*.txt
+_fig/
+.dsh-office*/
+.dsh-vision-toolkit/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

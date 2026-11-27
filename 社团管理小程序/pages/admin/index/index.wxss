@@ -1,0 +1,46 @@
+@import "../../../styles/admin.wxss";
+
+.no-mb {
+  margin-bottom: 0;
+}
+
+.quick-row {
+  display: flex;
+  margin-top: 22rpx;
+}
+
+.quick-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80rpx;
+  margin-right: 16rpx;
+  border-radius: 20rpx;
+  background: #F6F8FD;
+  font-size: 25rpx;
+  color: #3D4658;
+}
+
+.quick-btn:last-child {
+  margin-right: 0;
+}
+
+.quick-ico {
+  margin-right: 8rpx;
+  font-size: 28rpx;
+  color: #3D6DFF;
+  font-weight: 600;
+}
+
+.section-head {
+  padding: 26rpx 0 4rpx;
+  margin-bottom: 14rpx;
+}
+
+.foot-tip {
+  margin-top: 40rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #C0C6D4;
+}

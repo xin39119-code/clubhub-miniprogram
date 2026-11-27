@@ -1,0 +1,10 @@
+{
+  "name": "clubhub",
+  "version": "1.0.0",
+  "description": "社团汇 · 云开发数据同步函数（get / put）",
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

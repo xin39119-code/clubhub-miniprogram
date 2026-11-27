@@ -1,0 +1,70 @@
+<view class="admin-page">
+  <view style="padding: 20rpx 28rpx 0;">
+
+    <view class="form-section">活动信息</view>
+
+    <view class="form-item">
+      <text class="form-label">主办社团 *</text>
+      <picker mode="selector" range="{{clubs}}" range-key="name" value="{{clubIndex}}" bindchange="onClub">
+        <view class="picker-row">
+          <text class="grow">{{clubs[clubIndex].emoji}} {{clubs[clubIndex].name}}</text>
+          <text class="cell-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">活动名称 *</text>
+      <input class="form-input" placeholder="例如：Arduino 入门工作坊（第 3 期）" placeholder-class="placeholder" value="{{form.title}}" data-field="title" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">活动日期 *</text>
+      <picker mode="date" value="{{form.date}}" start="{{today}}" bindchange="onDate">
+        <view class="picker-row">
+          <text class="grow">{{form.date}}</text>
+          <text class="cell-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <view class="form-item half">
+        <text class="form-label">开始时间 *</text>
+        <picker mode="time" value="{{form.startClock}}" bindchange="onStart">
+          <view class="picker-row">{{form.startClock}}</view>
+        </picker>
+      </view>
+      <view class="form-item half">
+        <text class="form-label">结束时间 *</text>
+        <picker mode="time" value="{{form.endClock}}" bindchange="onEnd">
+          <view class="picker-row">{{form.endClock}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">活动地点 *</text>
+      <input class="form-input" placeholder="例如：工程训练中心 306" placeholder-class="placeholder" value="{{form.location}}" data-field="location" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">报名名额 *</text>
+      <input class="form-input" type="number" placeholder="例如：30" placeholder-class="placeholder" value="{{form.quota}}" data-field="quota" bindinput="onField" />
+      <view class="field-hint">名额满后学生端会自动显示「名额已满」</view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">活动介绍</text>
+      <textarea class="form-textarea" maxlength="800" placeholder="活动内容、注意事项、集合方式等" placeholder-class="placeholder" value="{{form.description}}" data-field="description" bindinput="onField" />
+    </view>
+
+    <view class="bottom-holder"></view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="btn btn-danger" wx:if="{{isEdit}}" style="width: 170rpx;" bindtap="remove">删除</view>
+    <view class="btn btn-plain" style="width: 200rpx;" bindtap="saveDraft">存为草稿</view>
+    <view class="btn btn-primary grow" bindtap="save">发布活动</view>
+  </view>
+</view>

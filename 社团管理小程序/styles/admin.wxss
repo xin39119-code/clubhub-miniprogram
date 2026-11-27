@@ -1,0 +1,331 @@
+/* 管理端通用样式，各管理页面通过 WXSS import 引入本文件 */
+
+.admin-page {
+  min-height: 100vh;
+  padding-bottom: 60rpx;
+  background: #F4F6FB;
+}
+
+/* ===== 顶部 ===== */
+.admin-hero {
+  position: relative;
+  padding: 32rpx 28rpx 44rpx;
+  background: linear-gradient(140deg, #2E3C63 0%, #1E2846 100%);
+  border-radius: 0 0 40rpx 40rpx;
+  overflow: hidden;
+}
+
+.admin-hero::after {
+  content: '';
+  position: absolute;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  top: -130rpx;
+  right: -90rpx;
+}
+
+.admin-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.admin-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 1rpx;
+}
+
+.admin-sub {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.admin-badge {
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 21rpx;
+}
+
+/* ===== 统计 ===== */
+.stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: -32rpx;
+  padding: 0 28rpx;
+  position: relative;
+  z-index: 5;
+}
+
+.stat-box {
+  width: 48.5%;
+  margin-bottom: 20rpx;
+  padding: 26rpx;
+  background: #FFFFFF;
+  border-radius: 26rpx;
+  box-shadow: 0 10rpx 30rpx rgba(23, 43, 99, 0.06);
+}
+
+.stat-box-num {
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1B2233;
+}
+
+.stat-box-num.warn {
+  color: #F4523E;
+}
+
+.stat-box-label {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #98A1B3;
+}
+
+/* ===== 功能宫格 ===== */
+.g-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 8rpx 0 22rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  box-shadow: 0 10rpx 30rpx rgba(23, 43, 99, 0.05);
+}
+
+.g-item {
+  width: 33.33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 26rpx;
+}
+
+.g-ico {
+  position: relative;
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+
+.g-label {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: #3D4658;
+}
+
+.g-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -10rpx;
+  min-width: 34rpx;
+  height: 34rpx;
+  padding: 0 8rpx;
+  border-radius: 999rpx;
+  background: #FF5A45;
+  color: #FFFFFF;
+  font-size: 19rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 列表项 ===== */
+.item-card {
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+  background: #FFFFFF;
+  border-radius: 26rpx;
+  box-shadow: 0 10rpx 30rpx rgba(23, 43, 99, 0.05);
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+}
+
+.item-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #F4F6FB;
+}
+
+.item-actions .btn {
+  margin-left: 14rpx;
+}
+
+.item-actions .btn:first-child {
+  margin-left: 0;
+}
+
+/* ===== 顶部工具栏 ===== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 28rpx 8rpx;
+}
+
+.toolbar-title {
+  font-size: 26rpx;
+  color: #8C96A8;
+}
+
+/* ===== 底部固定按钮 ===== */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  padding: 18rpx 28rpx;
+  padding-bottom: calc(18rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 -8rpx 24rpx rgba(23, 43, 99, 0.06);
+}
+
+.bottom-bar .btn {
+  margin-left: 16rpx;
+}
+
+.bottom-bar .btn:first-child {
+  margin-left: 0;
+}
+
+.bottom-holder {
+  height: 150rpx;
+}
+
+/* ===== 表单补充 ===== */
+.form-section {
+  margin: 28rpx 4rpx 14rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #8C96A8;
+}
+
+.field-hint {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #B0B7C6;
+}
+
+.emoji-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.emoji-opt {
+  width: 78rpx;
+  height: 78rpx;
+  margin: 0 14rpx 14rpx 0;
+  border-radius: 22rpx;
+  background: #F4F6FB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38rpx;
+  border: 2rpx solid transparent;
+}
+
+.emoji-opt.on {
+  background: #EAF1FF;
+  border-color: #3D6DFF;
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 56rpx;
+  height: 56rpx;
+  margin: 0 14rpx 14rpx 0;
+  border-radius: 50%;
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 4rpx 10rpx rgba(23, 43, 99, 0.12);
+}
+
+.swatch.on {
+  border-color: #1B2233;
+  transform: scale(1.06);
+}
+
+.tag-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+
+.tag-input-row .tag {
+  margin: 0 12rpx 10rpx 0;
+}
+
+/* ===== 审批卡片 ===== */
+.ap-head {
+  display: flex;
+  align-items: center;
+}
+
+.ap-reason {
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 16rpx;
+  background: #F8FAFE;
+  font-size: 24rpx;
+  line-height: 1.65;
+  color: #55607A;
+}
+
+.ap-meta {
+  margin-top: 14rpx;
+  font-size: 21rpx;
+  color: #B0B7C6;
+}
+
+/* ===== 签到行 ===== */
+.sign-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F4F6FB;
+}
+
+.sign-row:last-child {
+  border-bottom: none;
+}
+
+.check-box {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 2rpx solid #D6DCE8;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: transparent;
+  flex-shrink: 0;
+}
+
+.check-box.on {
+  background: #2FC08A;
+  border-color: #2FC08A;
+  color: #FFFFFF;
+}

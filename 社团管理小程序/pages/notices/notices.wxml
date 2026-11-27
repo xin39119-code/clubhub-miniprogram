@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="head">
+    <view class="search-bar">
+      <text class="s-ico">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索公告标题、内容"
+        placeholder-class="placeholder"
+        value="{{keyword}}"
+        bindinput="onKeyword"
+        confirm-type="search"
+      />
+      <text class="s-clear" wx:if="{{keyword}}" catchtap="clearKeyword">✕</text>
+    </view>
+  </view>
+
+  <view class="wrap">
+    <view
+      class="notice-card fade-up"
+      wx:for="{{notices}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="notice-head">
+        <view class="notice-ico">{{item.clubEmoji}}</view>
+        <view class="grow">
+          <view class="notice-title">
+            <text class="pin" wx:if="{{item.pinned}}">置顶</text>{{item.title}}
+          </view>
+          <view class="notice-meta">{{item.clubName}} · {{item.dateText}}</view>
+        </view>
+      </view>
+      <view class="notice-summary ellipsis-2">{{item.summary}}</view>
+    </view>
+
+    <view class="empty" wx:if="{{notices.length === 0}}">
+      <text class="empty-icon">📢</text>
+      <view class="empty-text">没有找到相关公告</view>
+    </view>
+  </view>
+</view>

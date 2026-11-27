@@ -1,0 +1,181 @@
+<view class="page">
+
+  <!-- 个人信息卡 -->
+  <view class="profile">
+    <view class="profile-inner">
+      <block wx:if="{{user}}">
+        <view class="row">
+          <view class="avatar profile-avatar">{{avatarText}}</view>
+          <view class="grow profile-info">
+            <view class="row">
+              <text class="profile-name">{{user.name}}</text>
+              <text class="profile-role {{isAdmin ? 'admin' : ''}}">{{isAdmin ? '管理员' : '学生'}}</text>
+            </view>
+            <view class="profile-id">{{isAdmin ? '拥有全部社团管理权限' : '学号 ' + user.studentId}}</view>
+          </view>
+        </view>
+
+        <view class="profile-stats">
+          <view class="ps-item" bindtap="goMyClubs">
+            <view class="ps-num">{{myClubCount}}</view>
+            <view class="ps-label">我的社团</view>
+          </view>
+          <view class="ps-line"></view>
+          <view class="ps-item" bindtap="goMySignups">
+            <view class="ps-num">{{mySignupCount}}</view>
+            <view class="ps-label">我的报名</view>
+          </view>
+          <view class="ps-line"></view>
+          <view class="ps-item">
+            <view class="ps-num">{{myApplications.length}}</view>
+            <view class="ps-label">审核中</view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:else>
+        <view class="row">
+          <view class="avatar profile-avatar">👋</view>
+          <view class="grow profile-info">
+            <view class="profile-name">未登录</view>
+            <view class="profile-id">登录后可以加入社团、报名活动</view>
+          </view>
+        </view>
+        <view class="btn login-btn" bindtap="openLogin">立即登录 / 注册</view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 我的社团 -->
+  <view class="section" wx:if="{{user && myClubs.length > 0}}">
+    <view class="section-head">
+      <view class="section-title">我加入的社团</view>
+      <view class="section-more" bindtap="goMyClubs">全部 ›</view>
+    </view>
+    <view class="wrap">
+      <view class="card card-tight">
+        <view class="club-line" wx:for="{{myClubs}}" wx:key="id" bindtap="goClub" data-id="{{item.id}}">
+          <view class="emoji-box emoji-box-sm" style="background:{{item.softBg}};">{{item.emoji}}</view>
+          <view class="grow club-line-info">
+            <view class="club-line-name ellipsis">{{item.name}}</view>
+            <view class="club-line-meta">{{item.roleText}} · {{item.category}}</view>
+          </view>
+          <text class="cell-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 审核中的申请 -->
+  <view class="section" wx:if="{{myApplications.length > 0}}">
+    <view class="section-head">
+      <view class="section-title">审核中的申请</view>
+    </view>
+    <view class="wrap">
+      <view class="apply-line" wx:for="{{myApplications}}" wx:key="id">
+        <text class="apply-emoji">{{item.clubEmoji}}</text>
+        <view class="grow">
+          <view class="apply-name">{{item.clubName}}</view>
+          <view class="apply-reason ellipsis">{{item.reason}}</view>
+        </view>
+        <view class="tag tag-orange">审核中</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="section">
+    <view class="wrap">
+      <view class="card menu-card">
+        <view class="menu-item" bindtap="goMyClubs">
+          <text class="menu-ico">🏫</text>
+          <text class="grow menu-text">我的社团</text>
+          <text class="menu-value">{{myClubCount}}</text>
+          <text class="cell-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="goMySignups">
+          <text class="menu-ico">📝</text>
+          <text class="grow menu-text">我的报名</text>
+          <text class="menu-value">{{mySignupCount}}</text>
+          <text class="cell-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="goNotices">
+          <text class="menu-ico">📢</text>
+          <text class="grow menu-text">公告通知</text>
+          <text class="cell-arrow">›</text>
+        </view>
+
+        <view class="menu-item" wx:if="{{isAdmin}}" bindtap="goAdmin">
+          <text class="menu-ico">⚙️</text>
+          <text class="grow menu-text">社团管理后台</text>
+          <view class="badge-dot" wx:if="{{pendingCount > 0}}">{{pendingCount}}</view>
+          <text class="cell-arrow">›</text>
+        </view>
+        <view class="menu-item" wx:else bindtap="openAdminLogin">
+          <text class="menu-ico">🔑</text>
+          <text class="grow menu-text">切换身份 / 管理员登录</text>
+          <text class="cell-arrow">›</text>
+        </view>
+
+        <view class="menu-item" bindtap="about">
+          <text class="menu-ico">ℹ️</text>
+          <text class="grow menu-text">关于社团汇</text>
+          <text class="menu-value">v{{version}}</text>
+          <text class="cell-arrow">›</text>
+        </view>
+      </view>
+
+      <view class="card menu-card">
+        <view class="menu-item" bindtap="resetData">
+          <text class="menu-ico">♻️</text>
+          <text class="grow menu-text t-danger">重置演示数据</text>
+          <text class="cell-arrow">›</text>
+        </view>
+        <view class="menu-item" wx:if="{{user}}" bindtap="logout">
+          <text class="menu-ico">🚪</text>
+          <text class="grow menu-text">退出登录</text>
+          <text class="cell-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot-tip">社团汇 · v{{version}} · 构建 {{build}}</view>
+
+  <!-- ===== 登录浮层：不跳页，直接在当前页完成登录 ===== -->
+  <block wx:if="{{showLogin}}">
+    <view class="mask" catchtap="closeLogin"></view>
+    <view class="sheet">
+      <view class="sheet-head">
+        <text class="sheet-title">登录社团汇</text>
+        <text class="sheet-close" catchtap="closeLogin">✕</text>
+      </view>
+
+      <view class="role-tabs">
+        <view class="role-tab {{loginRole === 'student' ? 'on' : ''}}" catchtap="switchLoginRole" data-role="student">学生登录</view>
+        <view class="role-tab {{loginRole === 'admin' ? 'on' : ''}}" catchtap="switchLoginRole" data-role="admin">管理员登录</view>
+      </view>
+
+      <block wx:if="{{loginRole === 'student'}}">
+        <view class="sheet-item">
+          <text class="sheet-label">姓名</text>
+          <input class="sheet-input" placeholder="请输入你的姓名" placeholder-class="placeholder" value="{{lname}}" data-field="lname" bindinput="onLoginInput" />
+        </view>
+        <view class="sheet-item">
+          <text class="sheet-label">学号</text>
+          <input class="sheet-input" type="number" placeholder="6-12 位数字学号" placeholder-class="placeholder" value="{{lsid}}" data-field="lsid" bindinput="onLoginInput" />
+        </view>
+      </block>
+
+      <block wx:else>
+        <view class="sheet-item">
+          <text class="sheet-label">管理密码</text>
+          <input class="sheet-input" password="{{true}}" placeholder="演示密码 admin123" placeholder-class="placeholder" value="{{lpwd}}" data-field="lpwd" bindinput="onLoginInput" />
+        </view>
+        <view class="sheet-hint">演示密码：admin123</view>
+      </block>
+
+      <view class="btn btn-primary btn-block sheet-btn" catchtap="submitLogin">登录</view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,97 @@
+<view class="admin-page">
+  <view style="padding: 20rpx 28rpx 0;">
+
+    <view class="form-section">基本信息</view>
+
+    <view class="form-item">
+      <text class="form-label">社团名称 *</text>
+      <input class="form-input" placeholder="例如：星野街舞社" placeholder-class="placeholder" value="{{form.name}}" data-field="name" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">所属分类</text>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategory">
+        <view class="picker-row">
+          <text class="grow">{{categories[categoryIndex]}}</text>
+          <text class="cell-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">社团图标</text>
+      <view class="emoji-row">
+        <view
+          class="emoji-opt {{form.emoji === item ? 'on' : ''}}"
+          wx:for="{{emojis}}"
+          wx:key="*this"
+          bindtap="pickEmoji"
+          data-emoji="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">主题色</text>
+      <view class="swatch-row">
+        <view
+          class="swatch {{form.color === item ? 'on' : ''}}"
+          wx:for="{{colors}}"
+          wx:key="*this"
+          style="background:{{item}};"
+          bindtap="pickColor"
+          data-color="{{item}}"
+        ></view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">一句话口号</text>
+      <input class="form-input" placeholder="例如：用身体写诗，跳给世界看" placeholder-class="placeholder" value="{{form.slogan}}" data-field="slogan" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">简介（列表页展示）</text>
+      <textarea class="form-textarea" style="height: 120rpx;" maxlength="100" placeholder="一句话介绍社团是做什么的" placeholder-class="placeholder" value="{{form.intro}}" data-field="intro" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">详细介绍</text>
+      <textarea class="form-textarea" maxlength="800" placeholder="社团历史、活动内容、加入要求等" placeholder-class="placeholder" value="{{form.description}}" data-field="description" bindinput="onField" />
+    </view>
+
+    <view class="form-section">运营信息</view>
+
+    <view class="form-item">
+      <text class="form-label">活动地点</text>
+      <input class="form-input" placeholder="例如：体育馆 B1 舞蹈房" placeholder-class="placeholder" value="{{form.location}}" data-field="location" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">联系方式</text>
+      <input class="form-input" placeholder="例如：社长 王思远 138****2210" placeholder-class="placeholder" value="{{form.contact}}" data-field="contact" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">社长姓名</text>
+      <input class="form-input" placeholder="填写社长姓名" placeholder-class="placeholder" value="{{form.president}}" data-field="president" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">人数上限 *</text>
+      <input class="form-input" type="number" placeholder="例如：60" placeholder-class="placeholder" value="{{form.maxMembers}}" data-field="maxMembers" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">标签（用逗号分隔，最多 4 个）</text>
+      <input class="form-input" placeholder="零基础友好，每周团训" placeholder-class="placeholder" value="{{form.tags}}" data-field="tags" bindinput="onField" />
+    </view>
+
+    <view class="bottom-holder"></view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="btn btn-danger" wx:if="{{isEdit}}" style="width: 180rpx;" bindtap="remove">删除</view>
+    <view class="btn btn-primary grow" bindtap="save">保存</view>
+  </view>
+</view>

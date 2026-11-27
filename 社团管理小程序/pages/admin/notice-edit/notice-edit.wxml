@@ -1,0 +1,44 @@
+<view class="admin-page">
+  <view style="padding: 20rpx 28rpx 0;">
+
+    <view class="form-item">
+      <text class="form-label">公告标题 *</text>
+      <input class="form-input" placeholder="例如：2026 年秋季社团招新正式启动" placeholder-class="placeholder" value="{{form.title}}" data-field="title" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">发布范围</text>
+      <picker mode="selector" range="{{scopes}}" range-key="name" value="{{scopeIndex}}" bindchange="onScope">
+        <view class="picker-row">
+          <text class="grow">{{scopes[scopeIndex].name}}</text>
+          <text class="cell-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">公告正文 *</text>
+      <textarea class="form-textarea" style="height: 360rpx;" maxlength="1500" placeholder="在这里输入公告内容，换行会被保留" placeholder-class="placeholder" value="{{form.content}}" data-field="content" bindinput="onField" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">发布人 / 署名</text>
+      <input class="form-input" placeholder="学生社团联合会" placeholder-class="placeholder" value="{{form.author}}" data-field="author" bindinput="onField" />
+    </view>
+
+    <view class="form-item row between">
+      <view>
+        <text class="form-label" style="margin-bottom: 4rpx;">置顶显示</text>
+        <view class="field-hint">置顶公告会排在列表最前面</view>
+      </view>
+      <switch checked="{{form.pinned}}" bindchange="onPinned" color="#3D6DFF" />
+    </view>
+
+    <view class="bottom-holder"></view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="btn btn-danger" wx:if="{{isEdit}}" style="width: 170rpx;" bindtap="remove">删除</view>
+    <view class="btn btn-primary grow" bindtap="save">发布公告</view>
+  </view>
+</view>

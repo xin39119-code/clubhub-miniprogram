@@ -1,0 +1,53 @@
+.wrap {
+  padding: 24rpx 28rpx;
+}
+
+.summary {
+  margin-bottom: 18rpx;
+  font-size: 22rpx;
+  color: #A9B1C2;
+}
+
+.club-card {
+  display: flex;
+  align-items: center;
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+  background: #FFFFFF;
+  border-radius: 26rpx;
+  box-shadow: 0 10rpx 30rpx rgba(23, 43, 99, 0.05);
+}
+
+.club-main {
+  padding-left: 22rpx;
+}
+
+.club-name {
+  max-width: 330rpx;
+  font-size: 31rpx;
+  font-weight: 600;
+  color: #1B2233;
+}
+
+.role-tag {
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+.club-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #98A1B3;
+}
+
+.club-joined {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #B0B7C6;
+}
+
+.empty-btn {
+  margin: 30rpx auto 0;
+  width: 320rpx;
+  height: 80rpx;
+}

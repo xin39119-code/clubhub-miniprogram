@@ -1,0 +1,36 @@
+@import "../../../styles/admin.wxss";
+
+.act-date {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 22rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.act-day {
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.act-month {
+  font-size: 18rpx;
+  color: #98A1B3;
+}
+
+.meta-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #8C96A8;
+}
+
+.meta-right {
+  color: #3D6DFF;
+}

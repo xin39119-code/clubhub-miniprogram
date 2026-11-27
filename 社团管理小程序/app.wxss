@@ -1,0 +1,493 @@
+/* ========== 全局重置 ========== */
+page {
+  background: #F4F6FB;
+  color: #1B2233;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+view,
+text,
+scroll-view,
+input,
+textarea,
+picker,
+image {
+  box-sizing: border-box;
+}
+
+/* ========== 布局 ========== */
+.page {
+  min-height: 100vh;
+  padding-bottom: 48rpx;
+}
+
+.page-body,
+.wrap {
+  padding: 0 28rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.row-top {
+  display: flex;
+  align-items: flex-start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.center {
+  justify-content: center;
+  align-items: center;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.gap8 {
+  height: 8rpx;
+}
+
+.gap16 {
+  height: 16rpx;
+}
+
+.gap24 {
+  height: 24rpx;
+}
+
+/* ========== 文本 ========== */
+.f20 { font-size: 20rpx; }
+.f21 { font-size: 21rpx; }
+.f22 { font-size: 22rpx; }
+.f24 { font-size: 24rpx; }
+.f26 { font-size: 26rpx; }
+.f27 { font-size: 27rpx; }
+.f28 { font-size: 28rpx; }
+.f29 { font-size: 29rpx; }
+.f30 { font-size: 30rpx; }
+.f32 { font-size: 32rpx; }
+.f36 { font-size: 36rpx; }
+.f40 { font-size: 40rpx; }
+.f44 { font-size: 44rpx; }
+
+.bold { font-weight: 600; }
+.heavy { font-weight: 700; }
+
+.t-primary { color: #3D6DFF; }
+.t-sub { color: #8C96A8; }
+.t-light { color: #A9B1C2; }
+.t-danger { color: #F4523E; }
+.t-green { color: #2FC08A; }
+.t-orange { color: #FF8A2B; }
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ellipsis-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  word-break: break-all;
+}
+
+.ellipsis-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  word-break: break-all;
+}
+
+/* ========== 卡片 ========== */
+.card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(23, 43, 99, 0.05);
+}
+
+.card-tight {
+  padding: 24rpx 26rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 14rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: #F0F3F9;
+  margin: 24rpx 0;
+}
+
+/* ========== 章节标题 ========== */
+.section {
+  margin-top: 36rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  display: flex;
+  align-items: center;
+}
+
+.section-title::before {
+  content: '';
+  width: 8rpx;
+  height: 30rpx;
+  border-radius: 8rpx;
+  background: linear-gradient(180deg, #5C8EFF, #3D6DFF);
+  margin-right: 14rpx;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #98A1B3;
+}
+
+/* ========== 按钮 ========== */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84rpx;
+  padding: 0 36rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #5C8EFF 0%, #3D6DFF 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 26rpx rgba(61, 109, 255, 0.28);
+}
+
+.btn-ghost {
+  background: #EDF2FF;
+  color: #3D6DFF;
+}
+
+.btn-plain {
+  background: #F2F4F9;
+  color: #6B7488;
+}
+
+.btn-danger {
+  background: #FFEFEC;
+  color: #F4523E;
+}
+
+.btn-sm {
+  height: 58rpx;
+  padding: 0 26rpx;
+  font-size: 24rpx;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn.disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.btn:active {
+  opacity: 0.85;
+}
+
+/* ========== 标签 ========== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+  background: #F1F4FA;
+  color: #6B7488;
+}
+
+.tag-primary {
+  background: #EAF1FF;
+  color: #3D6DFF;
+}
+
+.tag-green {
+  background: #E7F8F1;
+  color: #1FA97A;
+}
+
+.tag-orange {
+  background: #FFF2E6;
+  color: #E98122;
+}
+
+.tag-red {
+  background: #FFEDEA;
+  color: #E8462F;
+}
+
+.tag-purple {
+  background: #F1EDFF;
+  color: #7A5AF5;
+}
+
+/* ========== 头像 / 图标块 ========== */
+.avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.avatar-sm {
+  width: 60rpx;
+  height: 60rpx;
+  font-size: 24rpx;
+}
+
+.emoji-box {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52rpx;
+  flex-shrink: 0;
+}
+
+.emoji-box-sm {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 24rpx;
+  font-size: 40rpx;
+}
+
+/* ========== 表单 ========== */
+.form-item {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 25rpx;
+  color: #6B7488;
+  margin-bottom: 10rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 64rpx;
+  font-size: 30rpx;
+  color: #1B2233;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 180rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #1B2233;
+}
+
+.placeholder {
+  color: #B9C0CE;
+}
+
+.picker-row {
+  display: flex;
+  align-items: center;
+  height: 64rpx;
+  font-size: 30rpx;
+}
+
+/* ========== 筛选 chip ========== */
+.chips {
+  white-space: nowrap;
+  width: 100%;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 60rpx;
+  padding: 0 28rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  color: #6B7488;
+  font-size: 26rpx;
+  box-shadow: 0 4rpx 12rpx rgba(23, 43, 99, 0.04);
+}
+
+.chip-active {
+  background: linear-gradient(135deg, #5C8EFF, #3D6DFF);
+  color: #FFFFFF;
+  font-weight: 500;
+  box-shadow: 0 8rpx 18rpx rgba(61, 109, 255, 0.28);
+}
+
+/* ========== 搜索框 ========== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  padding: 0 26rpx;
+  background: #FFFFFF;
+  border-radius: 999rpx;
+  box-shadow: 0 6rpx 18rpx rgba(23, 43, 99, 0.05);
+}
+
+.search-input {
+  flex: 1;
+  height: 76rpx;
+  margin-left: 12rpx;
+  font-size: 27rpx;
+}
+
+/* ========== 进度条 ========== */
+.bar {
+  height: 10rpx;
+  border-radius: 999rpx;
+  background: #EEF1F7;
+  overflow: hidden;
+}
+
+.bar-in {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #6FA0FF, #3D6DFF);
+}
+
+/* ========== 空态 ========== */
+.empty {
+  padding: 120rpx 40rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 76rpx;
+  margin-bottom: 18rpx;
+  opacity: 0.55;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #A6AEC0;
+}
+
+/* ========== 底部固定操作栏 ========== */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  padding: 18rpx 28rpx;
+  padding-bottom: calc(18rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 -8rpx 24rpx rgba(23, 43, 99, 0.06);
+}
+
+.footer-holder {
+  height: 160rpx;
+}
+
+/* ========== 列表行 ========== */
+.cell {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 30rpx;
+  background: #FFFFFF;
+}
+
+.cell-arrow {
+  color: #C3CAD8;
+  font-size: 26rpx;
+  margin-left: 12rpx;
+}
+
+/* ========== 管理端通用 ========== */
+.admin-card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 26rpx 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 10rpx 30rpx rgba(23, 43, 99, 0.05);
+}
+
+.badge-dot {
+  min-width: 34rpx;
+  height: 34rpx;
+  padding: 0 8rpx;
+  border-radius: 999rpx;
+  background: #FF5A45;
+  color: #fff;
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========== 动画 ========== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.32s ease both;
+}

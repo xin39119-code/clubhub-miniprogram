@@ -1,0 +1,52 @@
+.wrap {
+  padding: 24rpx 28rpx;
+}
+
+.article {
+  padding: 36rpx 32rpx;
+}
+
+.article-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #1B2233;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 18rpx;
+  font-size: 22rpx;
+  color: #A9B1C2;
+}
+
+.article-tag {
+  margin-right: 12rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+  background: #EAF1FF;
+  color: #3D6DFF;
+}
+
+.dot {
+  margin: 0 8rpx;
+}
+
+.article-body {
+  font-size: 28rpx;
+  line-height: 1.9;
+  color: #3D4658;
+  white-space: pre-wrap;
+}
+
+.copy-btn {
+  margin-top: 30rpx;
+}
+
+.foot-tip {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #C0C6D4;
+}

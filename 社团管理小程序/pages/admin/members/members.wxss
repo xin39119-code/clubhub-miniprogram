@@ -1,0 +1,32 @@
+@import "../../../styles/admin.wxss";
+
+.no-mb {
+  margin-bottom: 0;
+}
+
+.member-row {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F4F6FB;
+}
+
+.member-row:last-child {
+  border-bottom: none;
+}
+
+.member-info {
+  padding-left: 18rpx;
+}
+
+.member-meta {
+  margin-top: 6rpx;
+}
+
+.member-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14rpx;
+}
+
+.member-actions .btn {
+  margin-left: 14rpx;
+}

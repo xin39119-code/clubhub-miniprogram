@@ -1,0 +1,130 @@
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 20rpx 28rpx 16rpx;
+  background: #F4F6FB;
+}
+
+.filter-bar {
+  display: flex;
+  padding: 6rpx;
+  background: #FFFFFF;
+  border-radius: 999rpx;
+  box-shadow: 0 6rpx 18rpx rgba(23, 43, 99, 0.05);
+}
+
+.filter-item {
+  flex: 1;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  color: #8C96A8;
+  transition: all 0.2s;
+}
+
+.filter-item.active {
+  background: linear-gradient(135deg, #5C8EFF, #3D6DFF);
+  color: #FFFFFF;
+  font-weight: 500;
+  box-shadow: 0 6rpx 16rpx rgba(61, 109, 255, 0.26);
+}
+
+.act-card {
+  padding: 26rpx;
+  margin-bottom: 22rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  box-shadow: 0 10rpx 30rpx rgba(23, 43, 99, 0.05);
+}
+
+.act-date {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 26rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.act-date-day {
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.act-date-month {
+  font-size: 20rpx;
+  color: #8C96A8;
+}
+
+.act-main {
+  padding: 0 18rpx;
+}
+
+.act-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1B2233;
+}
+
+.act-club {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #98A1B3;
+}
+
+.act-club-emoji {
+  margin-right: 6rpx;
+}
+
+.act-info {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  background: #F8FAFE;
+  border-radius: 18rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  font-size: 23rpx;
+  color: #6B7488;
+  line-height: 1.9;
+}
+
+.info-ico {
+  margin-right: 10rpx;
+  font-size: 22rpx;
+}
+
+.act-foot {
+  display: flex;
+  align-items: flex-end;
+  margin-top: 20rpx;
+}
+
+.act-foot .bar {
+  width: 100%;
+}
+
+.act-cap {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: #A9B1C2;
+}
+
+.act-btn {
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}

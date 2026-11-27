@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/clubs/clubs",
+    "pages/activities/activities",
+    "pages/mine/mine",
+    "pages/login/login",
+    "pages/club-detail/club-detail",
+    "pages/activity-detail/activity-detail",
+    "pages/notices/notices",
+    "pages/notice-detail/notice-detail",
+    "pages/my-clubs/my-clubs",
+    "pages/my-activities/my-activities",
+    "pages/admin/index/index",
+    "pages/admin/clubs/clubs",
+    "pages/admin/club-edit/club-edit",
+    "pages/admin/activities/activities",
+    "pages/admin/activity-edit/activity-edit",
+    "pages/admin/applications/applications",
+    "pages/admin/signups/signups",
+    "pages/admin/members/members",
+    "pages/admin/notices/notices",
+    "pages/admin/notice-edit/notice-edit"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F4F6FB",
+    "navigationBarTitleText": "社团汇",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F6FB"
+  },
+  "tabBar": {
+    "color": "#98A1B3",
+    "selectedColor": "#3D6DFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-on.png"
+      },
+      {
+        "pagePath": "pages/clubs/clubs",
+        "text": "社团",
+        "iconPath": "images/tab-club.png",
+        "selectedIconPath": "images/tab-club-on.png"
+      },
+      {
+        "pagePath": "pages/activities/activities",
+        "text": "活动",
+        "iconPath": "images/tab-activity.png",
+        "selectedIconPath": "images/tab-activity-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab-mine.png",
+        "selectedIconPath": "images/tab-mine-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

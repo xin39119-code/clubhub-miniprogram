@@ -1,0 +1,290 @@
+.profile {
+  padding: 20rpx 28rpx 0;
+}
+
+.profile-inner {
+  padding: 34rpx 30rpx 26rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(140deg, #5B8CFF 0%, #3E63F0 60%, #3350D9 100%);
+  box-shadow: 0 16rpx 36rpx rgba(61, 109, 255, 0.24);
+}
+
+.profile-avatar {
+  background: rgba(255, 255, 255, 0.24);
+  border: 2rpx solid rgba(255, 255, 255, 0.42);
+  color: #FFFFFF;
+}
+
+.profile-info {
+  padding-left: 22rpx;
+}
+
+.profile-name {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.profile-role {
+  margin-left: 14rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-size: 20rpx;
+}
+
+.profile-role.admin {
+  background: #FFD666;
+  color: #8A5B00;
+}
+
+.profile-id {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.profile-stats {
+  display: flex;
+  align-items: center;
+  margin-top: 30rpx;
+  padding: 20rpx 0;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ps-item {
+  flex: 1;
+  text-align: center;
+}
+
+.ps-num {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.ps-label {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ps-line {
+  width: 1rpx;
+  height: 40rpx;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.login-btn {
+  margin-top: 30rpx;
+  background: #FFFFFF;
+  color: #3D6DFF;
+  font-weight: 600;
+  box-shadow: 0 10rpx 24rpx rgba(22, 40, 90, 0.14);
+}
+
+/* 我加入的社团 */
+.club-line {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #F4F6FB;
+}
+
+.club-line:last-child {
+  border-bottom: none;
+}
+
+.club-line-info {
+  padding-left: 20rpx;
+}
+
+.club-line-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1B2233;
+}
+
+.club-line-meta {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #A9B1C2;
+}
+
+/* 审核中的申请 */
+.apply-line {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 26rpx;
+  margin-bottom: 16rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(23, 43, 99, 0.04);
+}
+
+.apply-emoji {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.apply-name {
+  font-size: 27rpx;
+  font-weight: 500;
+  color: #1B2233;
+}
+
+.apply-reason {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #A9B1C2;
+}
+
+/* 菜单 */
+.menu-card {
+  padding: 6rpx 28rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  height: 100rpx;
+  border-bottom: 1rpx solid #F4F6FB;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-ico {
+  font-size: 32rpx;
+  margin-right: 20rpx;
+  width: 44rpx;
+  text-align: center;
+}
+
+.menu-text {
+  font-size: 28rpx;
+  color: #1B2233;
+}
+
+.menu-value {
+  font-size: 24rpx;
+  color: #A9B1C2;
+}
+
+.foot-tip {
+  margin-top: 40rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #C0C6D4;
+}
+
+/* ===== 登录浮层 ===== */
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(17, 24, 39, 0.45);
+  z-index: 100;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 101;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  animation: sheetUp 0.24s ease;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1B2233;
+}
+
+.sheet-close {
+  font-size: 30rpx;
+  color: #B0B7C6;
+  padding: 0 10rpx;
+}
+
+.role-tabs {
+  display: flex;
+  margin-top: 26rpx;
+  padding: 6rpx;
+  background: #F4F6FB;
+  border-radius: 999rpx;
+}
+
+.role-tab {
+  flex: 1;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  color: #8C96A8;
+}
+
+.role-tab.on {
+  background: #FFFFFF;
+  color: #3D6DFF;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(23, 43, 99, 0.08);
+}
+
+.sheet-item {
+  margin-top: 22rpx;
+  padding: 18rpx 24rpx;
+  background: #F8FAFE;
+  border-radius: 20rpx;
+}
+
+.sheet-label {
+  display: block;
+  font-size: 21rpx;
+  color: #98A1B3;
+}
+
+.sheet-input {
+  width: 100%;
+  height: 62rpx;
+  font-size: 30rpx;
+  color: #1B2233;
+}
+
+.sheet-hint {
+  margin-top: 12rpx;
+  padding-left: 8rpx;
+  font-size: 21rpx;
+  color: #A9B1C2;
+}
+
+.sheet-btn {
+  margin-top: 34rpx;
+}

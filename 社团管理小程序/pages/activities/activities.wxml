@@ -1,0 +1,73 @@
+<view class="page">
+
+  <view class="head">
+    <view class="filter-bar">
+      <view
+        class="filter-item {{filter === item.key ? 'active' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="key"
+        bindtap="onFilter"
+        data-key="{{item.key}}"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="wrap">
+    <view
+      class="act-card fade-up"
+      wx:for="{{activities}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="row-top">
+        <view class="act-date" style="background:{{item.softBg}};">
+          <view class="act-date-day" style="color:{{item.clubColor}};">{{item.dayText}}</view>
+          <view class="act-date-month">{{item.monthText}}</view>
+        </view>
+        <view class="grow act-main">
+          <view class="act-title ellipsis-2">{{item.title}}</view>
+          <view class="act-club">
+            <text class="act-club-emoji">{{item.clubEmoji}}</text>
+            <text class="ellipsis">{{item.clubName}}</text>
+          </view>
+        </view>
+        <view class="tag {{item.status === 'signup' ? 'tag-primary' : (item.status === 'ongoing' ? 'tag-green' : 'tag')}}">{{item.statusText}}</view>
+      </view>
+
+      <view class="act-info">
+        <view class="info-row">
+          <text class="info-ico">🕒</text>
+          <text>{{item.dateText}} {{item.weekdayText}} · {{item.timeText}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-ico">📍</text>
+          <text class="ellipsis">{{item.location}}</text>
+        </view>
+      </view>
+
+      <view class="act-foot">
+        <view class="grow">
+          <view class="bar">
+            <view class="bar-in" style="{{item.barStyle}}"></view>
+          </view>
+          <view class="act-cap">
+            <text>已报名 {{item.signupCount}}/{{item.quota}}</text>
+            <text class="t-primary" wx:if="{{item.status === 'signup'}}">{{item.countdown}}</text>
+          </view>
+        </view>
+        <view
+          wx:if="{{item.status === 'signup'}}"
+          class="btn btn-sm {{item.signed ? 'btn-plain' : (item.isFull ? 'btn-plain' : 'btn-primary')}} act-btn"
+          catchtap="goSignup"
+          data-id="{{item.id}}"
+        >{{item.signed ? '已报名' : (item.isFull ? '名额已满' : '立即报名')}}</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{activities.length === 0}}">
+      <text class="empty-icon">📅</text>
+      <view class="empty-text">这里还没有活动</view>
+    </view>
+  </view>
+</view>

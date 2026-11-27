@@ -1,0 +1,82 @@
+<view class="admin-page">
+  <view style="padding: 20rpx 28rpx 0;">
+
+    <view class="form-item">
+      <text class="form-label">选择活动</text>
+      <picker mode="selector" range="{{activities}}" range-key="title" value="{{actIndex}}" bindchange="onAct">
+        <view class="picker-row">
+          <text class="grow ellipsis">{{activities[actIndex].title}}</text>
+          <text class="cell-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <block wx:if="{{activity}}">
+      <!-- 概览 -->
+      <view class="card overview">
+        <view class="ov-item">
+          <view class="ov-num">{{activity.signupCount}}</view>
+          <view class="ov-label">报名人数</view>
+        </view>
+        <view class="ov-line"></view>
+        <view class="ov-item">
+          <view class="ov-num t-green">{{checkedCount}}</view>
+          <view class="ov-label">已签到</view>
+        </view>
+        <view class="ov-line"></view>
+        <view class="ov-item">
+          <view class="ov-num">{{activity.quota}}</view>
+          <view class="ov-label">名额上限</view>
+        </view>
+      </view>
+
+      <view class="search-bar" style="margin-bottom: 20rpx;">
+        <text style="font-size: 26rpx;">🔍</text>
+        <input
+          class="search-input"
+          placeholder="搜索姓名 / 学号 / 手机号"
+          placeholder-class="placeholder"
+          value="{{keyword}}"
+          bindinput="onKeyword"
+        />
+      </view>
+
+      <!-- 名单 -->
+      <view class="card">
+        <view class="row between" style="margin-bottom: 10rpx;">
+          <view class="card-title no-mb">报名名单</view>
+          <view class="f22 t-sub">{{list.length}} 条记录</view>
+        </view>
+
+        <view class="sign-row" wx:for="{{list}}" wx:key="id" bindtap="toggle" data-id="{{item.id}}">
+          <view class="check-box {{item.checkedIn ? 'on' : ''}}">✓</view>
+          <view class="grow">
+            <view class="row">
+              <text class="f27 bold">{{item.name}}</text>
+              <text class="f21 t-sub" style="margin-left: 12rpx;">{{item.studentId}}</text>
+            </view>
+            <view class="f21 t-light" style="margin-top: 4rpx;">{{item.phone}} · {{item.timeText}} 报名</view>
+          </view>
+          <view class="tag {{item.checkedIn ? 'tag-green' : ''}}">{{item.checkedInText}}</view>
+        </view>
+
+        <view class="empty" wx:if="{{list.length === 0}}" style="padding: 60rpx 0;">
+          <text class="empty-icon">🎟️</text>
+          <view class="empty-text">还没有人报名这个活动</view>
+        </view>
+      </view>
+
+      <view class="bottom-holder"></view>
+    </block>
+
+    <view class="empty" wx:else>
+      <text class="empty-icon">📅</text>
+      <view class="empty-text">还没有活动，先去发布一个吧</view>
+    </view>
+  </view>
+
+  <view class="bottom-bar" wx:if="{{activity}}">
+    <view class="btn btn-ghost grow" bindtap="allIn">全部签到</view>
+    <view class="btn btn-primary grow" bindtap="exportList">导出名单</view>
+  </view>
+</view>

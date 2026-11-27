@@ -1,0 +1,54 @@
+<view class="login-page">
+
+  <view class="brand">
+    <view class="brand-logo">🎓</view>
+    <view class="brand-name">社团汇</view>
+    <view class="brand-slogan">找到同好，一起把喜欢的事做大</view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{role === 'student' ? 'active' : ''}}" bindtap="switchRole" data-role="student">学生登录</view>
+    <view class="tab {{role === 'admin' ? 'active' : ''}}" bindtap="switchRole" data-role="admin">管理员登录</view>
+  </view>
+
+  <!-- 学生 -->
+  <view class="form" wx:if="{{role === 'student'}}">
+    <view class="form-item">
+      <text class="form-label">姓名</text>
+      <input class="form-input" placeholder="请输入你的姓名" placeholder-class="placeholder" value="{{name}}" bindinput="onName" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">学号</text>
+      <input class="form-input" type="number" placeholder="6-12 位数字学号" placeholder-class="placeholder" value="{{studentId}}" bindinput="onStudentId" />
+    </view>
+
+    <view class="btn btn-primary btn-block submit" bindtap="doLogin">登录</view>
+
+    <view class="tip">首次登录会自动创建账号，数据保存在本地缓存。</view>
+  </view>
+
+  <!-- 管理员 -->
+  <view class="form" wx:else>
+    <view class="form-item">
+      <text class="form-label">管理密码</text>
+      <input class="form-input" password="{{true}}" placeholder="请输入管理密码" placeholder-class="placeholder" value="{{password}}" bindinput="onPassword" />
+    </view>
+
+    <view class="demo-box">
+      <view class="grow">
+        <view class="demo-title">演示密码</view>
+        <view class="demo-pwd">{{demoPwd}}</view>
+      </view>
+      <view class="btn btn-sm btn-ghost" bindtap="fillDemo">一键填入</view>
+    </view>
+
+    <view class="btn btn-primary btn-block submit" bindtap="doLogin">进入管理后台</view>
+
+    <view class="tip">管理员可创建社团、发布活动、审批入社申请、导出报名名单。</view>
+  </view>
+
+  <view class="skip" bindtap="skip">先随便逛逛 ›</view>
+
+  <!-- 页面脚本没执行时会显示这行，用于快速定位（正常情况不会出现） -->
+  <view class="js-warn" wx:if="{{!ready}}">页面脚本未运行，请重新编译</view>
+</view>

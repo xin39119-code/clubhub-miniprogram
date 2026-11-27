@@ -1,0 +1,18 @@
+@import "../../../styles/admin.wxss";
+
+.form-row {
+  display: flex;
+}
+
+.form-item.half {
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.form-item.half:last-child {
+  margin-right: 0;
+}
+
+.bottom-bar .btn.grow {
+  flex: 1;
+}

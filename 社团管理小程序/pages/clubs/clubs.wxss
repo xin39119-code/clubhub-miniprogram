@@ -1,0 +1,104 @@
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 20rpx 0 16rpx;
+  background: #F4F6FB;
+}
+
+.head .search-bar {
+  margin: 0 28rpx;
+}
+
+.s-ico {
+  font-size: 28rpx;
+}
+
+.s-clear {
+  font-size: 24rpx;
+  color: #B0B7C6;
+  padding: 0 6rpx;
+}
+
+.chips-wrap {
+  margin-top: 20rpx;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.chips-inner {
+  display: inline-flex;
+  padding: 0 28rpx;
+}
+
+.list-count {
+  margin: 6rpx 2rpx 18rpx;
+  font-size: 22rpx;
+  color: #A9B1C2;
+}
+
+.club-card {
+  padding: 28rpx;
+  margin-bottom: 22rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  box-shadow: 0 10rpx 30rpx rgba(23, 43, 99, 0.05);
+}
+
+.club-head {
+  padding-left: 22rpx;
+}
+
+.club-name {
+  max-width: 300rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1B2233;
+}
+
+.club-cat {
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+.club-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #98A1B3;
+}
+
+.club-intro {
+  margin-top: 20rpx;
+  font-size: 25rpx;
+  line-height: 1.6;
+  color: #6B7488;
+}
+
+.club-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.club-tags .tag {
+  margin: 0 12rpx 10rpx 0;
+}
+
+.club-foot {
+  display: flex;
+  align-items: flex-end;
+  margin-top: 16rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F4F6FB;
+}
+
+.club-foot .bar {
+  width: 100%;
+  margin-right: 28rpx;
+}
+
+.club-cap {
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: #A9B1C2;
+}

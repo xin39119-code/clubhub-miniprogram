@@ -1,0 +1,37 @@
+<view class="admin-page">
+  <view class="toolbar">
+    <view class="toolbar-title">共 {{clubs.length}} 个社团</view>
+    <view class="btn btn-sm btn-primary" bindtap="add">＋ 新建社团</view>
+  </view>
+
+  <view style="padding: 8rpx 28rpx;">
+    <view class="item-card" wx:for="{{clubs}}" wx:key="id">
+      <view class="item-row">
+        <view class="emoji-box" style="background:{{item.softBg}};">{{item.emoji}}</view>
+        <view class="grow" style="padding-left: 20rpx;">
+          <view class="row">
+            <text class="f30 bold ellipsis" style="max-width: 300rpx;">{{item.name}}</text>
+            <text class="tag tag-primary" style="margin-left: 12rpx;">{{item.category}}</text>
+          </view>
+          <view class="ap-meta">{{item.memberCount}}/{{item.maxMembers}} 人 · {{item.activityCount}} 个活动 · 社长 {{item.president || '待定'}}</view>
+        </view>
+      </view>
+
+      <view class="bar" style="margin-top: 18rpx;">
+        <view class="bar-in" style="{{item.barStyle}}"></view>
+      </view>
+
+      <view class="item-actions">
+        <view class="btn btn-sm btn-plain" bindtap="view" data-id="{{item.id}}">查看</view>
+        <view class="btn btn-sm btn-ghost" bindtap="members" data-id="{{item.id}}">成员</view>
+        <view class="btn btn-sm btn-ghost" bindtap="edit" data-id="{{item.id}}">编辑</view>
+        <view class="btn btn-sm btn-danger" bindtap="remove" data-id="{{item.id}}" data-name="{{item.name}}">删除</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{clubs.length === 0}}">
+      <text class="empty-icon">🏫</text>
+      <view class="empty-text">还没有社团，点击右上角新建</view>
+    </view>
+  </view>
+</view>

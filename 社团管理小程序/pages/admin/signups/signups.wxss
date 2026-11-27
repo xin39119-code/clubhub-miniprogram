@@ -1,0 +1,39 @@
+@import "../../../styles/admin.wxss";
+
+.overview {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0;
+}
+
+.ov-item {
+  flex: 1;
+  text-align: center;
+}
+
+.ov-num {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #1B2233;
+  line-height: 1.2;
+}
+
+.ov-label {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #98A1B3;
+}
+
+.ov-line {
+  width: 1rpx;
+  height: 44rpx;
+  background: #F0F3F9;
+}
+
+.no-mb {
+  margin-bottom: 0;
+}
+
+.bottom-bar .btn.grow {
+  flex: 1;
+}

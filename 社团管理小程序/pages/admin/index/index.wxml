@@ -1,0 +1,110 @@
+<view class="admin-page">
+
+  <view class="admin-hero">
+    <view class="admin-hero-inner">
+      <view class="row between">
+        <view class="grow">
+          <view class="admin-title">管理后台</view>
+          <view class="admin-sub">{{admin.name}} · 拥有全部社团管理权限</view>
+        </view>
+        <view class="admin-badge" bindtap="logout">退出</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="stat-grid">
+    <view class="stat-box">
+      <view class="stat-box-num">{{stats.clubs}}</view>
+      <view class="stat-box-label">在册社团</view>
+    </view>
+    <view class="stat-box">
+      <view class="stat-box-num">{{stats.activities}}</view>
+      <view class="stat-box-label">已发布活动</view>
+    </view>
+    <view class="stat-box">
+      <view class="stat-box-num">{{stats.signups}}</view>
+      <view class="stat-box-label">累计报名人次</view>
+    </view>
+    <view class="stat-box">
+      <view class="stat-box-num {{stats.pending > 0 ? 'warn' : ''}}">{{stats.pending}}</view>
+      <view class="stat-box-label">待审批申请</view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="wrap" style="padding: 0 28rpx;">
+    <view class="card" style="margin-top: 4rpx;">
+      <view class="row between">
+        <view class="card-title no-mb">快捷操作</view>
+      </view>
+      <view class="quick-row">
+        <view class="quick-btn" bindtap="newActivity">
+          <text class="quick-ico">＋</text>
+          <text>发布活动</text>
+        </view>
+        <view class="quick-btn" bindtap="newClub">
+          <text class="quick-ico">＋</text>
+          <text>新建社团</text>
+        </view>
+        <view class="quick-btn" bindtap="goApplications">
+          <text class="quick-ico">✓</text>
+          <text>审批申请</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能宫格 -->
+  <view class="wrap" style="padding: 0 28rpx;">
+    <view class="g-grid">
+      <view
+        class="g-item"
+        wx:for="{{entries}}"
+        wx:key="key"
+        bindtap="go"
+        data-key="{{item.key}}"
+      >
+        <view class="g-ico" style="background:{{item.bg}};">
+          {{item.ico}}
+          <view class="g-badge" wx:if="{{item.key === 'applications' && stats.pending > 0}}">{{stats.pending}}</view>
+        </view>
+        <view class="g-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待审批 -->
+  <view class="wrap" style="padding: 0 28rpx;">
+    <view class="row between section-head" style="padding: 0 4rpx;">
+      <view class="card-title no-mb">待审批申请</view>
+      <view class="section-more" bindtap="goApplications" wx:if="{{pendingList.length > 0}}">全部处理 ›</view>
+    </view>
+
+    <block wx:if="{{pendingList.length > 0}}">
+      <view class="item-card" wx:for="{{pendingList}}" wx:key="id" bindtap="goApplications">
+        <view class="ap-head">
+          <view class="emoji-box emoji-box-sm" style="background:#F4F6FB;">{{item.clubEmoji}}</view>
+          <view class="grow" style="padding-left: 20rpx;">
+            <view class="row">
+              <text class="f28 bold">{{item.name}}</text>
+              <text class="tag tag-primary" style="margin-left: 12rpx;">{{item.clubName}}</text>
+            </view>
+            <view class="ap-meta">{{item.studentId}} · {{item.timeText}}</view>
+          </view>
+          <text class="cell-arrow">›</text>
+        </view>
+        <view class="ap-reason ellipsis-2">“{{item.reason}}”</view>
+      </view>
+    </block>
+
+    <view class="card" wx:else>
+      <view class="empty" style="padding: 50rpx 0;">
+        <text class="empty-icon">✅</text>
+        <view class="empty-text">所有申请都处理完了</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot-tip">管理端所有修改实时写入本地缓存</view>
+</view>
